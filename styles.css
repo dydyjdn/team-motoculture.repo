@@ -1,0 +1,210 @@
+:root{
+  --bg: #0b0d10;                  /* fond noir/gris */
+  --hex-opacity: .08;             /* visibilité des lignes */
+  --hex-w: 52px;                  /* taille motif (largeur) */
+  --hex-h: 90px;                  /* taille motif (hauteur) */
+}
+
+body{
+  margin: 0;
+  color: #e9eef8;
+  background-color: var(--bg);
+
+  /* motif nid d’abeille (SVG) */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M26 0 L52 15 L52 45 L26 60 L0 45 L0 15 Z'/%3E%3Cpath d='M52 45 L78 60 L78 90 L52 105 L26 90 L26 60 Z'/%3E%3Cpath d='M0 45 L26 60 L26 90 L0 105 L-26 90 L-26 60 Z'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 20%, rgba(255,255,255,.06), transparent 60%);
+
+  background-size: var(--hex-w) var(--hex-h), 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+
+html { scroll-behavior: smooth; }
+
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 22px 18px;                 /* épais en haut */
+  background: rgba(15, 17, 21, 0.55);  /* plus transparent en haut */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+
+  transition: padding .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+header .logo{
+  height: 56px;   /* gros logo en haut */
+  width: auto;
+  display: block;
+  transition: height .25s ease;
+}
+
+header nav{ display: flex; align-items: center; }
+
+header .nav{
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+header .cliquerubriquemenu{
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #e9eef8;
+
+  padding: 12px 14px; /* un peu plus gros en haut */
+  border-radius: 12px;
+  border: 1px solid transparent;
+
+  transition: background .2s ease, transform .2s ease, padding .25s ease;
+}
+
+header .rubrique{
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Effets */
+header .cliquerubriquemenu:hover{
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+}
+
+/* ÉTAT "RÉTRACTÉ" quand on scroll */
+header.shrink{
+  padding: 10px 18px;                 /* devient plus fin */
+  background: rgba(15, 17, 21, 0.92);  /* plus opaque */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+header.shrink .logo{
+  height: 40px; /* logo plus petit */
+}
+
+header.shrink .cliquerubriquemenu{
+  padding: 9px 12px; /* boutons plus compacts */
+}
+
+/* Bonus: éviter que les ancres soient cachées sous le header */
+section{ scroll-margin-top: 90px; }
+/* HERO plein écran avec image en fond */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+
+  color:#fff;
+  background:#000;
+}
+
+/* Fond flouté (remplit l’écran, joli, mais c’est juste un “fond”) */
+.hero-bg-blur{
+  position:absolute;
+  inset:-40px;
+  background: url("img/teammotoculture1.png") center / cover no-repeat;
+  filter: blur(18px);
+  transform: scale(1.1);
+  opacity: .35;
+}
+
+/* Image principale : affichée entière (PAS de zoom) */
+.hero-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit: contain;     /* <-- zéro zoom, image entière */
+  object-position: center;
+}
+
+/* Voile sombre pour que le texte ressorte */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.45);
+}
+
+/* Texte au-dessus */
+.hero-content{
+  position: relative;
+  z-index: 2;
+  width: min(1100px, 92%);
+}
+
+.hero h1{
+  margin:0 0 10px;
+  font-size: clamp(24px, 4vw, 54px);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero p{
+  margin:0 0 18px;
+  font-size: clamp(14px, 1.6vw, 20px);
+  text-transform: uppercase;
+  opacity: .95;
+}
+
+.hero-actions{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.hero-subtitle{
+  margin: 0 0 14px;
+  font-size: clamp(14px, 1.6vw, 20px);
+  text-transform: uppercase;
+  opacity: .95;
+  letter-spacing: .3px;
+}
+
+/* Tags (chips) */
+.hero-tags{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 0 0 20px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tag{
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Sur mobile : tags plus compacts */
+@media (max-width: 520px){
+  .tag{ font-size: 12px; padding: 7px 9px; }
+}

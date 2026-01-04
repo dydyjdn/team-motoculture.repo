@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez Team Motoculture à Saint-Hilaire-de-Voust, spécialiste en motoculture. Vente, location et réparation de matériel pour entretenir vos espaces verts avec expertise.">
+    <title>Team-Motoculture</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="img/teammotoculture.png">
+</head>
+<body>
+    <header>
+        <img src="img/teammotoculture.png" alt="Logo" class="logo">
+        <nav>
+            <ul class="nav">
+                <li class="">
+                    <a class="cliquerubriquemenu" href="#accueil"> 
+                        <span class="rubrique"> Accueil
+                        </span>
+                    </a>
+                </li>
+                <li class="">
+                    <a class="cliquerubriquemenu" href="#reparation"> 
+                        <span class="rubrique"> Reparation
+                        </span>
+                    </a>
+                </li>
+                <li class="">
+                    <a class="cliquerubriquemenu" href="#entretien"> 
+                        <span class="rubrique"> Entretien
+                        </span>
+                    </a>
+                </li>
+                <li class="">
+                    <a class="cliquerubriquemenu" href="#vente"> 
+                        <span class="rubrique"> Vente
+                        </span>
+                    </a>
+                </li>
+                <li class="">
+                    <a class="cliquerubriquemenu" href="#location"> 
+                        <span class="rubrique"> Location
+                        </span>
+                    </a>
+                </li>
+                <li class="">
+                    <a class="cliquerubriquemenu" href="#contact"> 
+                        <span class="rubrique"> Contact
+                        </span>
+                    </a>
+                </li>
+                <li class="">
+                    <a class="cliquerubriquemenu" href="#horaire"> 
+                        <span class="rubrique"> Horaire
+                        </span>
+                    </a>
+                </li>
+                <li class="">
+                    <a class="cliquerubriquemenu" href="#nous rendre visite"> 
+                        <span class="rubrique"> Nous rendre visite
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="accueil" class="hero">
+  <div class="hero-bg-blur" aria-hidden="true"></div>
+  <img class="hero-bg" src="img/teammotoculture1.png" alt="" aria-hidden="true">
+
+<div class="hero-content">
+  <h1>RÉPARATION • ENTRETIEN • VENTE • LOCATION</h1>
+
+  <p class="hero-subtitle">Parc &amp; jardin — conseils &amp; SAV</p>
+
+  <div class="hero-tags" aria-label="Matériel pris en charge">
+    <span class="tag">Robot tondeuse</span>
+    <span class="tag">Tondeuse électrique</span>
+    <span class="tag">Tondeuse thermique</span>
+    <span class="tag">Autoportée</span>
+    <span class="tag">Quad</span>
+    <span class="tag">Débroussailleuse</span>
+    <span class="tag">Taille-haies</span>
+    <span class="tag">Tronçonneuse</span>
+    <span class="tag">Cyclomoteur</span>
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn primary" href="#contact">Nous contacter</a>
+    <a class="btn" href="#reparation">Réparation</a>
+  </div>
+</div>
+</section>
+
+
+
+        <section>
+            <h1>A propos</h1>
+            <p>Située à Saint-Hilaire-de-Voust, Team Motoculture vous propose la réparation, l'entretien, la vente et la location d'équipements de motoculture, parc et jardin. Nous saurons vous conseiller et vous aider à choisir le matériel idéal selon vos besoins. Nous mettons à votre disposition divers équipements de qualité adaptés aux besoins des particuliers et des professionnels :</p>
+        </section>
+
+        <section id="reparation">
+            <h1>Réparation</h1>
+        </section>
+
+        <section id="entretien">
+            <h1>Entretien</h1>
+        </section>
+
+        <section id="vente">
+            <h1>Vente</h1>
+        </section>
+
+        <section id="location">
+            <h1>Location</h1>
+        </section>
+
+        <section id="contact">
+            <h1>Contact</h1>
+        </section>
+
+        <section id="horaire">
+            <h1>Horaire</h1>
+        </section>
+
+        <section id="nous rendre visite">
+            <h1>Nous rendre visite</h1>
+        </section>
+
+    </main>
+    <footer>© <span id="year"></span> andy Jourdain — Tous droits réservés</footer>
+</body>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+(() => {
+  const header = document.querySelector("header");
+  if (!header) return;
+
+  // Pour éviter que le contenu passe sous le header fixed
+  const setBodyOffset = () => {
+    document.body.style.paddingTop = header.offsetHeight + "px";
+  };
+
+  const onScroll = () => {
+    header.classList.toggle("shrink", window.scrollY > 20);
+    requestAnimationFrame(setBodyOffset);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => requestAnimationFrame(setBodyOffset));
+
+  onScroll(); // init
+})();
+(() => {
+  const header = document.querySelector("header");
+  if (!header) return;
+
+  const setHeaderVars = () => {
+    const h = header.offsetHeight;
+    document.documentElement.style.setProperty("--header-h", h + "px");
+    document.body.style.paddingTop = h + "px"; // évite que le contenu passe sous le header
+  };
+
+  const onScroll = () => {
+    header.classList.toggle("shrink", window.scrollY > 20);
+    requestAnimationFrame(setHeaderVars);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => requestAnimationFrame(setHeaderVars));
+
+  onScroll();
+})();
+
+
+  </script>
+</html>
